@@ -7,10 +7,11 @@
 
 An end-to-end Data Engineering, Machine Learning, and Business Intelligence pipeline that ingests raw telecom customer data, validates schemas in **DuckDB**, benchmarks supervised classification models, and outputs revenue-at-risk insights to **Google Looker Studio** and **Streamlit**.
 
-🔗 **[Explore the Interactive Google Looker Studio Dashboard →]https://datastudio.google.com/s/pUPUDJzKHnk**
+🔗 **Explore the Interactive Google Looker Studio Dashboard →https://datastudio.google.com/s/pUPUDJzKHnk**
+
+🔗 **Explore the Interactive Live Streamlit App https://img.shields.io/badge/Live_ML_App-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white**
 
 ---
-
 ## 🏗️ System Architecture
 
 ```text
