@@ -2,9 +2,7 @@ import json
 from pathlib import Path
 import duckdb
 import joblib
-import numpy as np
 import pandas as pd
-from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
@@ -20,33 +18,11 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from xgboost import XGBClassifier
 
+from train_utils import DomainFeatureEngineer
+
 DB_PATH = Path("data/processed/churn_warehouse.duckdb")
 MODEL_PATH = Path("models/churn_pipeline.joblib")
 METRICS_PATH = Path("models/metrics.json")
-
-SERVICE_COLS = [
-    "OnlineSecurity",
-    "OnlineBackup",
-    "DeviceProtection",
-    "TechSupport",
-    "StreamingTV",
-    "StreamingMovies",
-]
-
-
-class DomainFeatureEngineer(BaseEstimator, TransformerMixin):
-    """Creates domain-specific telecom churn features inside the pipeline."""
-
-    def fit(self, X: pd.DataFrame, y=None):
-        return self
-
-    def transform(self, X: pd.DataFrame) -> pd.DataFrame:
-        df = X.copy()
-        df["AvgMonthlySpend"] = df["TotalCharges"] / (df["tenure"] + 1)
-        df["ChargeRatio"] = df["MonthlyCharges"] / (df["AvgMonthlySpend"] + 1e-5)
-        df["TotalServices"] = (df[SERVICE_COLS] == "Yes").sum(axis=1)
-        df["IsMonthToMonth"] = (df["Contract"] == "Month-to-month").astype(int)
-        return df
 
 
 def build_preprocessor(X_sample: pd.DataFrame) -> ColumnTransformer:
